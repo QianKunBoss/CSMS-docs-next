@@ -3,21 +3,36 @@ title: Student Import
 icon: user
 ---
 
-# 4. Student / Class User Import
+# I'm a homeroom teacher and need to import students
 
-Students do **not** enter the system through "Apply for Onboarding"; instead, the **class admin (homeroom teacher)** imports them after the class is created:
+For: **class admins (homeroom teachers)**. Students must be added to the system before you can record scores, arrange seating, or view rankings.
 
-**Steps**
+## Before you start
 
-1. The class admin opens **Class Workbench → Student Management**.
-2. Import students via **bulk import** (upload a roster) or **add one by one**.
-3. The system automatically creates a class user account for each student and issues login credentials (students use an independent Token, isolated from admin Sessions).
-4. Once imported, the class can record scores, arrange seating, and view statistics.
+- You are already the **class admin** of a class and can log in normally.
+- You have your class roster ready (student names and related details).
 
-> Students can only view their own scores, their class ranking, and edit non-sensitive personal info (e.g. username). See [Roles & Permissions - Student side](/en-us/guide/roles.md#student-side).
+## Steps
+
+1. Log in and go to **Class Workbench → Student Management**.
+2. Use **bulk import** (upload the roster file) or **add one by one** to enter students manually.
+3. Review the list and submit — the system creates an account for each student.
+4. Once imported, you can start recording scores and arranging seating.
+
+## After importing
+
+- Students log in with their own accounts to view **their own scores and class ranking**.
+- Students can update their own personal details such as their username.
+- To make adjustments, edit or remove student accounts in Student Management.
+
+## FAQ
+
+- **Do students need to register themselves?** No — the homeroom teacher imports everyone.
+- **Can I import students from other classes?** No, you can only manage your own class. For cross-class needs, contact your grade admin.
+- **A student can't log in after import?** Check that the roster details are complete, or ask your grade / school admin for help.
 
 ---
 
-**Previous:** [Class Onboarding](./apply-class.md)
+**See also:** [Onboarding overview](./apply.md)　**Previous:** [Class Onboarding](./apply-class.md)
 
-After onboarding, continue to **[User Operations](./user-ops.md)** for role-specific daily usage.
+Once students are imported, see **[User Operations](./user-ops.md)** for role-specific daily usage.

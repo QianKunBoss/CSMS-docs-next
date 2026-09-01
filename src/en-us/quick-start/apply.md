@@ -5,54 +5,77 @@ icon: school
 
 # Apply for Onboarding
 
-CSMS uses a **multi-tenant, hierarchical** architecture: every school has its own isolated database, and schools, grades, and classes nest level by level. However, "onboarding" is **not limited to schools** — anyone may submit a single public application and complete onboarding at the level they apply for (class / grade / school-wide) in one go:
+Want to manage a school, a grade, or a class with CSMS? **Anyone can apply — you don't need an account first.** Just enter your school (and the grade / class you want to manage). Once your application is approved, the system creates your account and emails you the login details.
 
-- **School-wide onboarding**: provide only the school name; after super-admin approval the system auto-creates the school and a **school admin** account.
-- **Grade onboarding**: also provide a grade name; after approval the system auto-creates that grade and a **grade admin** account.
-- **Class onboarding**: provide both a grade name and a class name; after approval the system auto-creates the grade (defaults to "默认年级" / "Default Grade" if no grade name is given) and the class, plus a **class admin (homeroom teacher)** account.
+## Step 1: Decide which scope you need
 
-At every level the flow is the same: **one public application → super-admin review → system creates everything in a single step**. It does NOT require a manual chain where "the school is created first, then we wait for the grade admin to create the grade, then for the class admin to create the class."
+CSMS supports three scopes. What you fill in determines the role you get:
+
+| You want to manage | What to fill in | Your role after approval |
+| --- | --- | --- |
+| A whole school | **School name** only | **School admin** — manage all grades and classes in that school |
+| A single grade | School name + **grade name** | **Grade admin** — manage the classes in that grade |
+| A single class (e.g. homeroom teacher) | School name + grade name + **class name** | **Class admin (homeroom teacher)** — manage your class's students, scores, and seating |
+
+> Rule of thumb: **the more specific you are, the more focused your management scope.** School name only means you're applying for the whole school.
+
+## Step 2: What you'll need
+
+- **School name** (required; the full official name is recommended)
+- **Grade name / class name** (optional — depends on the scope above)
+- **Your name** (required; used to generate your login account)
+- **Contact email + email verification code** (required; used to send your onboarding notice)
+- **Reason for applying** (required; a brief description is fine)
+- Contact phone number (optional)
+
+## Step 3: Submit and wait
 
 ```mermaid
 flowchart TD
-  A["Anyone submits a public onboarding application<br/>Required: school name, applicant, reason, email + code<br/>Optional: grade name, class name"] --> B{Determine level<br/>from provided fields}
-  B -- "School name only" --> L3["School-wide"]
-  B -- "School + grade name" --> L2["Grade"]
-  B -- "School + grade + class name" --> L1["Class"]
-  L3 --> R
-  L2 --> R
-  L1 --> R
-  R{Super admin review} -->|Rejected| Z["Email applicant, process ends"]
-  R -->|Approved| C["System auto-creates in one step:<br/>find/create school + school DB<br/>create grade/class if provided<br/>create admin of matching role"]
-  C --> C1["Role matches level:<br/>School-wide → school admin<br/>Grade → grade admin<br/>Class → class admin"]
-  C1 --> C2["Email credentials to contact address<br/>account, initial password 123456, school ID"]
-  C2 --> D["Admin logs in<br/>optionally builds out more levels / imports students"]
-  D --> J(["Onboarding complete: scores / seating / stats / announcements available"])
+  A["Fill in the application<br/>school name, your name and email<br/>plus grade / class as needed"] --> B["Submit and wait for review"]
+  B --> C{Review result}
+  C -- Rejected --> D["You get an email explaining why<br/>you may update and re-submit"]
+  D -.-> A
+  C -- Approved --> E["You get an onboarding email<br/>with your account and initial password"]
+  E --> F["Log in"]
+  F --> G["Change your initial password"]
+  G --> H(["All set: start managing your<br/>school / grade / class"])
 ```
 
-> **Conflict checks**: when submitting, the system detects conflicts — if the same school (and same grade/class) already has an approved record or a pending application, it prompts you to contact the existing applicant instead of creating duplicates. Rejected applications and deleted schools are not counted as conflicts.
+## What happens after you submit
+
+- **Waiting for review**: your application is queued for review by the platform admin; you'll be notified by email.
+- **Approved**: you'll receive an onboarding email containing your **login account, initial password, and School ID**. The system has already set you up with the role matching the scope you applied for (school / grade / class admin).
+- **Rejected**: you'll also get an email explaining why. You can fix the information and submit a new application.
+
+> **Already applied for by someone else?** If the school (or grade / class) you applied for already has an admin, the system shows you their contact details — reach out and ask them to add your account instead of applying again.
+
+## Your first login
+
+1. **Change your initial password immediately** (the initial password is in your onboarding email; the system will prompt you to change it).
+2. Continue building out your structure based on your role:
+   - **School admin** → create grades and assign grade admins, see [School Onboarding](./apply-school.md)
+   - **Grade admin** → create classes and assign homeroom teachers, see [Grade Onboarding](./apply-grade.md)
+   - **Class admin** → import your student roster, see [Class Onboarding](./apply-class.md) and [Student Import](./apply-student.md)
 
 ---
 
-## View onboarding by level
+## Pick your situation
 
-No matter which level you apply for, once the review is approved the system auto-creates the school / grade / class and the admin for that level. The pages below explain what each role can do after logging in:
-
-- [School Onboarding](./apply-school.md) — school-wide application: super admin reviews and creates the school, generating a school admin.
-- [Grade Onboarding](./apply-grade.md) — grade-level application, or a school admin adds a grade in the console and assigns a grade admin.
-- [Class Onboarding](./apply-class.md) — class-level application, or a grade admin adds a class in the console and assigns a homeroom teacher.
-- [Student Import](./apply-student.md) — class admin imports the student roster; the system auto-creates class users.
+- [I want to onboard a whole school](./apply-school.md) — you become a school admin
+- [I want to manage a single grade](./apply-grade.md) — you become a grade admin
+- [I want to manage a single class](./apply-class.md) — you become a homeroom teacher
+- [I'm a homeroom teacher and need to import students](./apply-student.md)
 
 ---
 
 ## Onboarding checklist
 
-- [ ] A public onboarding application was submitted (school name required; grade / class optional)
-- [ ] The super admin has approved it (or a rejection notice was received)
-- [ ] The school / grade / class for the applied level has been created
-- [ ] An admin account of the matching role was generated (school-wide → school admin / grade → grade admin / class → class admin)
-- [ ] The contact email received the onboarding email (with account, initial password 123456, and School ID)
-- [ ] The admin has logged in and changed the initial password
-- [ ] Any additional grades / classes / students have been created or imported by the relevant admins
+- [ ] Application submitted (school name required; grade / class as needed)
+- [ ] Email verification code confirmed
+- [ ] Review result email received (approved / rejected)
+- [ ] Logged in with the emailed account and changed the initial password
+- [ ] You can see the management entries for your scope (school / grade / class)
+- [ ] Any extra grades, classes, or students have been added in the console
 
-When done, continue to **[User Operations](./user-ops.md)** for role-specific daily usage.
+Once onboarded, see **[User Operations](./user-ops.md)** for role-specific daily usage.

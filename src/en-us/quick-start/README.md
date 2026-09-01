@@ -31,7 +31,7 @@ Whether you are a **platform operator (super admin)**, **school admin**, **grade
 
 ## Recommended reading order
 
-1. **Read [Apply for Onboarding](./apply.md) first**: understand how schools / grades / classes are created and brought into the system, and who your "upstream" is.
+1. **Read [Apply for Onboarding](./apply.md) first**: apply for the scope you want to manage (whole school / grade / class), and see what role and capabilities you get once approved.
 2. **Then read [User Operations](./user-ops.md)**: jump to your own role's section and follow the steps for your first login and setup.
 3. For deeper system internals (roles, database, API, deployment), head to the **[Developer Docs](/en-us/guide/)**.
 
@@ -43,6 +43,6 @@ Whether you are a **platform operator (super admin)**, **school admin**, **grade
 | School Admin | Manages grades, teachers, and classes within their own school |
 | Grade Admin | Manages classes within their own grade |
 | Class Admin (Homeroom Teacher) | Manages students, scores, and seating for their own class |
-| Onboarding | The process of a school / grade / class being created and brought into the system |
+| Onboarding | Submitting an application and getting approved to manage a school / grade / class |
 
 > For the full role hierarchy and capability matrix, see [Developer Docs - Roles & Permissions](/en-us/guide/roles.md).

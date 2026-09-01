@@ -3,25 +3,44 @@ title: Grade Onboarding
 icon: school
 ---
 
-# 2. Grade Onboarding (grade-level application / school admin adds a grade)
+# I want to manage a single grade
 
-A grade can enter the system in two ways:
+For: anyone who only needs to manage **one grade** (e.g. a grade-level lead). After approval you become a **grade admin** and can manage the classes within that grade.
 
-**Method 1: Grade-level public application (reviewed by super admin)**
+## What to prepare
 
-1. The applicant submits an application on the "Apply for Onboarding" page, providing a **grade name** (e.g. "Class of 2026") in addition to the school name.
-2. After the super admin approves, the system auto-creates that grade and generates a **grade admin** account; credentials are emailed.
-3. If no class name is provided, only the grade and grade admin are created — no class is created.
+- **School name** (required — the full name of your school)
+- **Grade name** (the grade you'll manage, e.g. "Class of 2026" or "Grade 10")
+- **Your name and contact email** (for the verification code and onboarding notice)
+- **Reason for applying**
 
-**Method 2: School admin adds a grade in the console (for adding more grades after school-wide onboarding)**
+## Steps
 
-1. The school admin logs in and opens **School Workbench → Grade Management**.
-2. Click **New Grade** and enter the grade name.
-3. Assign a **grade admin** (create a new account or pick an existing teacher).
-4. After saving, the grade is part of the system and its grade admin can log in to manage classes.
+1. Enter the **school name**.
+2. Enter the **grade name** — this tells the system you're applying at grade scope.
+3. **Leave the class name empty** (filling it in switches you to a single-class application and a homeroom-teacher role).
+4. Enter your name, contact email, and verification code, add your reason, and submit.
+5. Wait for review; you'll be notified by email.
 
-> A school admin can only operate **their own school**; a grade admin can only operate **their own grade**. See [Roles & Permissions](/en-us/guide/roles.md).
+## After approval
+
+You'll get an onboarding email. Once logged in you are the **grade admin** for that grade and can:
+
+- Create classes within your grade and assign homeroom teachers (see [Class Onboarding](./apply-class.md))
+- View your grade's score and ranking statistics
+
+## Already a school admin?
+
+If your school is already onboarded and you're a **school admin**, you don't need to apply — just log in, go to **Grade Management → New Grade**, create the grade, and assign a grade admin.
+
+> Scope boundaries: a school admin can only manage their own school; a grade admin can only manage their own grade. See [Roles & Permissions](/en-us/guide/roles.md).
+
+## FAQ
+
+- **Want to manage the whole school, not just one grade?** Apply for [a whole school](./apply-school.md) instead — school name only.
+- **It says the grade already has an admin?** The system shows you their contact details — ask them to add your account.
+- **Typed the grade name wrong?** Re-submit before review; after approval, ask your school admin to correct it in the console.
 
 ---
 
-**Previous:** [School Onboarding](./apply-school.md)　**Next:** [Class Onboarding](./apply-class.md)
+**See also:** [Onboarding overview](./apply.md)　**Previous:** [School Onboarding](./apply-school.md)　**Next:** [Class Onboarding](./apply-class.md)
