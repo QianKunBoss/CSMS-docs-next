@@ -6,23 +6,38 @@ export const enSidebar = sidebar({
   "/en-us/quick-start/": [
     {
       text: "Quick Start",
+      icon: "rocket",
       collapsible: true,
-      collapsed: true,
       children: [
         {
           text: "Overview",
           link: "",
-          icon: "rocket",
         },
         {
           text: "Apply for Access",
-          link: "apply",
           icon: "school",
+          collapsible: true,
+          collapsed: true,
+          link: "apply",
+          children: [
+            { text: "School Onboarding", link: "apply-school" },
+            { text: "Grade Onboarding", link: "apply-grade" },
+            { text: "Class Onboarding", link: "apply-class" },
+            { text: "Student Import", link: "apply-student" },
+          ],
         },
         {
           text: "User Operations",
-          link: "user-ops",
           icon: "user",
+          collapsible: true,
+          collapsed: true,
+          link: "user-ops",
+          children: [
+            { text: "System Admin", link: "user-super-admin" },
+            { text: "School Admin", link: "user-school-admin" },
+            { text: "Grade Admin", link: "user-grade-admin" },
+            { text: "Class Admin", link: "user-class-admin" },
+          ],
         },
         {
           text: "QQ Bot Integration",

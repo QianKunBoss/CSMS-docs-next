@@ -6,23 +6,38 @@ export const zhSidebar = sidebar({
   "/quick-start/": [
     {
       text: "快速上手",
+      icon: "rocket",
       collapsible: true,
-      collapsed: true,
       children: [
         {
           text: "概览",
           link: "",
-          icon: "rocket",
         },
         {
           text: "申请入驻",
-          link: "apply",
           icon: "school",
+          collapsible: true,
+          collapsed: true,
+          link: "apply",
+          children: [
+            { text: "学校入驻", link: "apply-school" },
+            { text: "年级入驻", link: "apply-grade" },
+            { text: "班级入驻", link: "apply-class" },
+            { text: "学生导入", link: "apply-student" },
+          ],
         },
         {
           text: "用户操作",
-          link: "user-ops",
           icon: "user",
+          collapsible: true,
+          collapsed: true,
+          link: "user-ops",
+          children: [
+            { text: "系统管理员", link: "user-super-admin" },
+            { text: "学校管理员", link: "user-school-admin" },
+            { text: "年级管理员", link: "user-grade-admin" },
+            { text: "班级管理员", link: "user-class-admin" },
+          ],
         },
         {
           text: "接入QQ机器人",
