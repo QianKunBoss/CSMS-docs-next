@@ -5,21 +5,24 @@ icon: user
 
 # User Operations
 
-CSMS runs on a **four-level admin + student** model. This chapter splits daily operations into four independent sections — **System Admin, School Admin, Grade Admin, Class Admin** — written out fully for each role even where steps overlap, so you only focus on your own role.
+CSMS runs on a **four-level admin + student** model. This chapter splits daily operations into four **collapsible sections by identity**: System Admin, School Admin, Grade Admin, and Class Admin. Even where steps overlap, each role is written out fully so you only focus on your own.
+
+Click any identity below to expand its instructions:
 
 > Not sure which level you are? Check the role matrix in [Roles & Permissions](/en-us/guide/roles.md).
 
 ---
 
-## 1. System Admin (Super Admin)
+<details>
+<summary>System Admin (Super Admin)</summary>
 
 The system admin holds the highest platform privilege: school onboarding review, cross-school management, and system-level settings.
 
 ### Scope
 
-- Global (no owning school)
+- **Global** (no owning school)
 - School onboarding review, announcement publishing, system settings, admin management
-- Passwordless login to any admin account (for ops/troubleshooting)
+- Passwordless login to any admin account (for ops / troubleshooting)
 - Cross-school bans (ban schools or admins)
 
 ### Login & Entry
@@ -46,7 +49,7 @@ The system admin holds the highest platform privilege: school onboarding review,
 
 1. Go to **Announcement Management → New**.
 2. Enter title and rich-text content (auto XSS-filtered).
-3. Choose the audience and publish; the announcement shows on the student homepage.
+3. Choose audience and publish; the announcement shows on the student homepage.
 
 **4. Cross-school ban**
 
@@ -71,13 +74,14 @@ The system admin holds the highest platform privilege: school onboarding review,
 ### Notes
 
 - The super admin has no owning school and operations affect the whole platform — be careful.
-- Passwordless login is for troubleshooting only; actions are still audited.
+- Passwordless login is for troubleshooting only; all actions are still audited.
 
----
+</details>
 
-## 2. School Admin
+<details>
+<summary>School Admin</summary>
 
-The school admin manages grades, teachers, and classes within their own school.
+The school admin manages grades, teacher accounts, and classes within their own school.
 
 ### Scope
 
@@ -129,9 +133,10 @@ The school admin manages grades, teachers, and classes within their own school.
 - Cannot operate other schools' data.
 - Affiliation is fixed to the school and cannot be escalated.
 
----
+</details>
 
-## 3. Grade Admin
+<details>
+<summary>Grade Admin</summary>
 
 The grade admin manages classes within their own grade.
 
@@ -174,9 +179,10 @@ The grade admin manages classes within their own grade.
 - Can only operate classes within the grade, not across grades.
 - Affiliation is fixed to the grade.
 
----
+</details>
 
-## 4. Class Admin (Homeroom Teacher)
+<details>
+<summary>Class Admin (Homeroom Teacher)</summary>
 
 The class admin (homeroom teacher) directly manages their own class's students, scores, and seating.
 
@@ -226,6 +232,8 @@ The class admin (homeroom teacher) directly manages their own class's students, 
 
 - Can only operate your own class, not across classes.
 - Issued API credentials can only be scoped to your class, never broader.
+
+</details>
 
 ---
 
