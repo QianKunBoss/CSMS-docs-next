@@ -14,7 +14,7 @@ Whether you are a **platform operator (super admin)**, **school admin**, **grade
 <div class="vp-card-container">
   <VPCard
     title="Apply for Onboarding"
-    desc="How schools, grades, and classes are created and onboarded level by level, with a flowchart and step-by-step guidance."
+    desc="How to submit an onboarding application at the school, grade, or class level and bring the system online — with a flowchart and step-by-step guidance."
     link="./apply.md"
   />
   <VPCard

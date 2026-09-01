@@ -14,7 +14,7 @@ icon: rocket
 <div class="vp-card-container">
   <VPCard
     title="申请入驻"
-    desc="学校、年级、班级三级如何逐级申请并开通入驻系统，含流程图与文字指导。"
+    desc="学校、年级、班级任一层级如何提交入驻申请并开通系统，含流程图与文字指导。"
     link="./apply.md"
   />
   <VPCard

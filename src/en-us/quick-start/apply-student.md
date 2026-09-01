@@ -5,7 +5,7 @@ icon: user
 
 # 4. Student / Class User Import
 
-**Who:** The **class admin (homeroom teacher)**.
+Students do **not** enter the system through "Apply for Onboarding"; instead, the **class admin (homeroom teacher)** imports them after the class is created:
 
 **Steps**
 
