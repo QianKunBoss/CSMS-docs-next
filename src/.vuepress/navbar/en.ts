@@ -32,54 +32,50 @@ export const enNavbar = navbar([
   {
     text: "Developer Docs",
     icon: "book",
+    prefix: "/en-us/guide/",
     children: [
       {
-        text: "Guide",
-        prefix: "/en-us/guide/",
-        children: [
-          {
-            text: "Introduction",
-            link: "",
-          },
-          {
-            text: "Getting Started",
-            link: "getting-started",
-          },
-          {
-            text: "Roles & Permissions",
-            link: "roles",
-          },
-          {
-            text: "Features",
-            link: "features",
-          },
-          {
-            text: "Data Model",
-            link: "data-model",
-          },
-          {
-            text: "Deployment",
-            link: "deploy",
-          },
-          {
-            text: "FAQ",
-            link: "faq",
-          },
-        ],
+        text: "Introduction",
+        link: "",
       },
       {
-        text: "API Reference",
-        prefix: "/en-us/reference/",
-        children: [
-          {
-            text: "External Open API v1",
-            link: "api-v1",
-          },
-          {
-            text: "Internal API",
-            link: "internal-api",
-          },
-        ],
+        text: "Getting Started",
+        link: "getting-started",
+      },
+      {
+        text: "Roles & Permissions",
+        link: "roles",
+      },
+      {
+        text: "Features",
+        link: "features",
+      },
+      {
+        text: "Data Model",
+        link: "data-model",
+      },
+      {
+        text: "Deployment",
+        link: "deploy",
+      },
+      {
+        text: "FAQ",
+        link: "faq",
+      },
+    ],
+  },
+  {
+    text: "API Docs",
+    icon: "code",
+    prefix: "/en-us/reference/",
+    children: [
+      {
+        text: "External Open API v1",
+        link: "api-v1",
+      },
+      {
+        text: "Internal API",
+        link: "internal-api",
       },
     ],
   },
