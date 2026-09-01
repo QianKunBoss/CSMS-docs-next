@@ -20,3 +20,4 @@ dist/*
 /.vscode
 /src/.obsidian
 /.idea
+/.workbuddy
