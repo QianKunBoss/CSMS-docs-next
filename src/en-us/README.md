@@ -1,0 +1,82 @@
+---
+home: true
+icon: home
+title: Home
+heroImage: /logo.png
+heroText: CSMS Docs
+tagline: Class Score Management System · Official Documentation
+actions:
+  - text: Getting Started
+    icon: rocket
+    link: /en-us/guide/getting-started.html
+    type: primary
+
+  - text: GitHub Repository
+    icon: github
+    link: https://github.com/QianKunBoss/ClassScoreManageSystem
+
+features:
+  - title: Multi-school Hierarchy
+    icon: school
+    details: Four-level roles (super admin / school admin / grade admin / class admin) with physically isolated databases per school.
+
+  - title: Real-time Score Tracking
+    icon: star
+    details: Live score adjustments with templates, revocation and a full audit trail.
+
+  - title: Visual Seating Chart
+    icon: chair
+    details: Drag-and-drop seating layout editor with one-click generation and persistence.
+
+  - title: Open API
+    icon: code
+    details: External v1 Open API (Bearer auth + fine-grained scopes) for third-party integration.
+
+  - title: PWA
+    icon: mobile
+    details: Installable on desktop / home screen, offline static assets, always-live data requests.
+
+  - title: Email Notifications
+    icon: envelope
+    details: Automatic onboarding result emails with editable SMTP / Resend templates.
+
+copyright: false
+footer: |
+  Licensed under CC BY-NC-SA 4.0.
+---
+
+# Welcome to CSMS
+
+**CSMS (ClassScoreManageSystem)** is a class conduct-score (comprehensive quality evaluation) management system for schools. Built on Nuxt 4 + Vue 3 + TypeScript + Drizzle ORM + SQLite, it supports multi-school hierarchical management and real-time score tracking.
+
+## What this documentation covers
+
+<div class="vp-card-container">
+  <VPCard
+    title="Guide"
+    desc="Introduction, Getting Started, Roles, Features, Data Model, Deployment and FAQ — organized by module."
+    link="/en-us/guide/"
+  />
+  <VPCard
+    title="API Reference"
+    desc="Full endpoints, auth, error codes and examples for the External Open API v1 and the Internal API."
+    link="/en-us/reference/api-v1.html"
+  />
+  <VPCard
+    title="Changelog"
+    desc="See what changed across CSMS versions."
+    link="/en-us/changelog.html"
+  />
+</div>
+
+## Tech Stack
+
+- **Framework**: Nuxt 4 + Vue 3 + TypeScript
+- **Database**: SQLite + Drizzle ORM (multi-tenant: main DB + per-school DB)
+- **Styling**: Tailwind CSS 4
+- **Auth**: Session + BCrypt
+- **Charts**: Chart.js
+- **PWA**: @vite-pwa/nuxt (Workbox)
+- **Runtime**: Node.js ≥ 18
+
+> This documentation corresponds to **CSMS v0.3.2**. For production deployment, see [Deployment](/en-us/guide/deploy.html); for third-party integration, see [External Open API v1](/en-us/reference/api-v1.html).

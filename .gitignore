@@ -1,0 +1,20 @@
+
+# 旧的 ClassIsland 模板备份（不参与版本控制）
+.template-backup/
+
+node_modules/
+src/.vuepress/.cache/
+src/.vuepress/.temp/
+src/.vuepress/dist/
+pdf/
+.DS_Store
+venv/**
+out/**
+*/__pycache__/**
+
+.cache/
+dist/*
+
+/.vscode
+/src/.obsidian
+/.idea
