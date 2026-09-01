@@ -103,13 +103,13 @@ export default hopeTheme({
     // insert component easily
 
     // 在启用之前安装 echarts
-    echarts: true,
+    // echarts: true, // 文档无 echarts 代码块，关闭以省内存
 
     // 在启用之前安装 flowchart.ts
-    flowchart: true,
+    // flowchart: true, // 文档无 flowchart 代码块，关闭以省内存
 
     // gfm requires mathjax-full to provide tex support
-    gfm: true,
+    // gfm: true, // 文档无数学公式/脚注，关闭以省内存（mathjax-full 不再加载）
 
     // 在启用之前安装 katex
     // katex: true,
@@ -129,6 +129,12 @@ export default hopeTheme({
         light: "one-light",
         dark: "one-dark-pro",
       },
+      // 仅加载文档实际使用的语言，避免 shiki 全量 ~200 语言撑爆堆内存（OOM 主因之一）
+      langs: [
+        "json", "jsonc", "bash", "shell", "js", "javascript", "ts", "typescript",
+        "powershell", "http", "yaml", "yml", "xml", "html", "css", "vue",
+        "markdown", "md", "diff", "dockerfile", "ini", "sql", "java", "python"
+      ],
       highlightLines: true,
       notationDiff: true,
       notationFocus: true,
