@@ -7,7 +7,7 @@ export const enSidebar = sidebar({
     {
       text: "Quick Start",
       icon: "rocket",
-      collapsible: true,
+      collapsible: false,
       children: [
         {
           text: "Overview",
@@ -16,8 +16,7 @@ export const enSidebar = sidebar({
         {
           text: "Apply for Access",
           icon: "school",
-          collapsible: true,
-          collapsed: true,
+          collapsible: false,
           link: "apply",
           children: [
             { text: "School Onboarding", link: "apply-school" },
@@ -29,8 +28,7 @@ export const enSidebar = sidebar({
         {
           text: "User Operations",
           icon: "user",
-          collapsible: true,
-          collapsed: true,
+          collapsible: false,
           link: "user-ops",
           children: [
             { text: "System Admin", link: "user-super-admin" },

@@ -7,7 +7,7 @@ export const zhSidebar = sidebar({
     {
       text: "快速上手",
       icon: "rocket",
-      collapsible: true,
+      collapsible: false,
       children: [
         {
           text: "概览",
@@ -16,8 +16,7 @@ export const zhSidebar = sidebar({
         {
           text: "申请入驻",
           icon: "school",
-          collapsible: true,
-          collapsed: true,
+          collapsible: false,
           link: "apply",
           children: [
             { text: "学校入驻", link: "apply-school" },
@@ -29,8 +28,7 @@ export const zhSidebar = sidebar({
         {
           text: "用户操作",
           icon: "user",
-          collapsible: true,
-          collapsed: true,
+          collapsible: false,
           link: "user-ops",
           children: [
             { text: "系统管理员", link: "user-super-admin" },
