@@ -6,9 +6,9 @@ heroImage: /logo.png
 heroText: CSMS 文档
 tagline: 班级操行分管理系统 · 官方文档
 actions:
-  - text: 快速开始
+  - text: 快速上手
     icon: rocket
-    link: /guide/getting-started.html
+    link: /quick-start/
     type: primary
 
   - text: GitHub 仓库
@@ -53,14 +53,14 @@ footer: |
 
 <div class="vp-card-container">
   <VPCard
-    title="使用指南"
-    desc="从项目简介、快速开始，到权限体系、功能详解、数据模型、部署与常见问题，按模块分篇讲解。"
-    link="/guide/"
+    title="快速上手"
+    desc="申请入驻系统、各角色用户操作、QQ 机器人接入规划，三步带你跑起来。"
+    link="/quick-start/"
   />
   <VPCard
-    title="API 参考"
-    desc="外部开放 API v1 与内部 Session 接口的完整端点、鉴权、错误码与示例。"
-    link="/reference/api-v1.html"
+    title="开发文档"
+    desc="使用指南（项目简介、权限体系、功能、数据模型、部署、FAQ）与 API 参考（外部开放 API v1、内部接口）。"
+    link="/guide/"
   />
   <VPCard
     title="更新日志"
@@ -79,4 +79,4 @@ footer: |
 - **PWA**：@vite-pwa/nuxt（Workbox）
 - **运行要求**：Node.js ≥ 18
 
-> 当前文档对应 **CSMS v0.3.2**。如需完整的生产部署指南，请参阅 [部署指南](/guide/deploy.html)；如需对接第三方系统，请参阅 [外部开放 API v1](/reference/api-v1.html)。
+> 当前文档对应 **CSMS v0.3.2**。快速开始请前往 [快速上手](/quick-start/)；如需完整的生产部署指南，请参阅 [部署指南](/guide/deploy.html)；如需对接第三方系统，请参阅 [外部开放 API v1](/reference/api-v1.html)。

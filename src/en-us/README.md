@@ -6,9 +6,9 @@ heroImage: /logo.png
 heroText: CSMS Docs
 tagline: Class Score Management System · Official Documentation
 actions:
-  - text: Getting Started
+  - text: Quick Start
     icon: rocket
-    link: /en-us/guide/getting-started.html
+    link: /en-us/quick-start/
     type: primary
 
   - text: GitHub Repository
@@ -53,14 +53,14 @@ footer: |
 
 <div class="vp-card-container">
   <VPCard
-    title="Guide"
-    desc="Introduction, Getting Started, Roles, Features, Data Model, Deployment and FAQ — organized by module."
-    link="/en-us/guide/"
+    title="Quick Start"
+    desc="Onboard to the system, role-based user operations, and the QQ bot roadmap — get up and running in three steps."
+    link="/en-us/quick-start/"
   />
   <VPCard
-    title="API Reference"
-    desc="Full endpoints, auth, error codes and examples for the External Open API v1 and the Internal API."
-    link="/en-us/reference/api-v1.html"
+    title="Developer Docs"
+    desc="Guide (introduction, roles, features, data model, deployment, FAQ) and API Reference (External Open API v1, Internal API)."
+    link="/en-us/guide/"
   />
   <VPCard
     title="Changelog"
@@ -79,4 +79,4 @@ footer: |
 - **PWA**: @vite-pwa/nuxt (Workbox)
 - **Runtime**: Node.js ≥ 18
 
-> This documentation corresponds to **CSMS v0.3.2**. For production deployment, see [Deployment](/en-us/guide/deploy.html); for third-party integration, see [External Open API v1](/en-us/reference/api-v1.html).
+> This documentation corresponds to **CSMS v0.3.2**. For a quick start, see [Quick Start](/en-us/quick-start/); for production deployment, see [Deployment](/en-us/guide/deploy.html); for third-party integration, see [External Open API v1](/en-us/reference/api-v1.html).

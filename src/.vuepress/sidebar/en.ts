@@ -3,6 +3,16 @@ import { sidebar } from "vuepress-theme-hope";
 export const enSidebar = sidebar({
   "/en-us/": false,
 
+  "/en-us/quick-start/": [
+    {
+      text: "Overview",
+      link: "",
+    },
+    "apply",
+    "user-ops",
+    "qq-bot",
+  ],
+
   "/en-us/guide/": [
     {
       text: "Introduction",

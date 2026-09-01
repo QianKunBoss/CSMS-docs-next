@@ -2,52 +2,84 @@ import { navbar } from "vuepress-theme-hope";
 
 export const enNavbar = navbar([
   {
-    text: "Guide",
-    icon: "book",
-    prefix: "/en-us/guide/",
+    text: "Home",
+    icon: "home",
+    link: "/en-us/",
+  },
+  {
+    text: "Quick Start",
+    icon: "rocket",
+    prefix: "/en-us/quick-start/",
     children: [
       {
-        text: "Introduction",
+        text: "Overview",
         link: "",
       },
       {
-        text: "Getting Started",
-        link: "getting-started",
+        text: "Apply for Onboarding",
+        link: "apply",
       },
       {
-        text: "Roles & Permissions",
-        link: "roles",
+        text: "User Operations",
+        link: "user-ops",
       },
       {
-        text: "Features",
-        link: "features",
-      },
-      {
-        text: "Data Model",
-        link: "data-model",
-      },
-      {
-        text: "Deployment",
-        link: "deploy",
-      },
-      {
-        text: "FAQ",
-        link: "faq",
+        text: "QQ Bot Integration",
+        link: "qq-bot",
       },
     ],
   },
   {
-    text: "API Reference",
-    icon: "code",
-    prefix: "/en-us/reference/",
+    text: "Developer Docs",
+    icon: "book",
     children: [
       {
-        text: "External Open API v1",
-        link: "api-v1",
+        text: "Guide",
+        prefix: "/en-us/guide/",
+        children: [
+          {
+            text: "Introduction",
+            link: "",
+          },
+          {
+            text: "Getting Started",
+            link: "getting-started",
+          },
+          {
+            text: "Roles & Permissions",
+            link: "roles",
+          },
+          {
+            text: "Features",
+            link: "features",
+          },
+          {
+            text: "Data Model",
+            link: "data-model",
+          },
+          {
+            text: "Deployment",
+            link: "deploy",
+          },
+          {
+            text: "FAQ",
+            link: "faq",
+          },
+        ],
       },
       {
-        text: "Internal API",
-        link: "internal-api",
+        text: "API Reference",
+        prefix: "/en-us/reference/",
+        children: [
+          {
+            text: "External Open API v1",
+            link: "api-v1",
+          },
+          {
+            text: "Internal API",
+            link: "internal-api",
+          },
+        ],
       },
     ],
   },

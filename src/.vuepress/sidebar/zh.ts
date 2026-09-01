@@ -3,6 +3,16 @@ import { sidebar } from "vuepress-theme-hope";
 export const zhSidebar = sidebar({
   "/": false,
 
+  "/quick-start/": [
+    {
+      text: "概览",
+      link: "",
+    },
+    "apply",
+    "user-ops",
+    "qq-bot",
+  ],
+
   "/guide/": [
     {
       text: "项目简介",
