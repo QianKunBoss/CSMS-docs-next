@@ -5,12 +5,32 @@ export const zhSidebar = sidebar({
 
   "/quick-start/": [
     {
-      text: "概览",
-      link: "",
+      text: "快速上手",
+      collapsible: true,
+      collapsed: true,
+      children: [
+        {
+          text: "概览",
+          link: "",
+          icon: "rocket",
+        },
+        {
+          text: "申请入驻",
+          link: "apply",
+          icon: "school",
+        },
+        {
+          text: "用户操作",
+          link: "user-ops",
+          icon: "user",
+        },
+        {
+          text: "接入QQ机器人",
+          link: "qq-bot",
+          icon: "robot",
+        },
+      ],
     },
-    "apply",
-    "user-ops",
-    "qq-bot",
   ],
 
   "/guide/": [

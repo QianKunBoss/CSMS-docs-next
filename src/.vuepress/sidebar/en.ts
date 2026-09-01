@@ -5,12 +5,32 @@ export const enSidebar = sidebar({
 
   "/en-us/quick-start/": [
     {
-      text: "Overview",
-      link: "",
+      text: "Quick Start",
+      collapsible: true,
+      collapsed: true,
+      children: [
+        {
+          text: "Overview",
+          link: "",
+          icon: "rocket",
+        },
+        {
+          text: "Apply for Access",
+          link: "apply",
+          icon: "school",
+        },
+        {
+          text: "User Operations",
+          link: "user-ops",
+          icon: "user",
+        },
+        {
+          text: "QQ Bot Integration",
+          link: "qq-bot",
+          icon: "robot",
+        },
+      ],
     },
-    "apply",
-    "user-ops",
-    "qq-bot",
   ],
 
   "/en-us/guide/": [
