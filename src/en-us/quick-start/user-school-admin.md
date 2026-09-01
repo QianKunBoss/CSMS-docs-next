@@ -18,6 +18,7 @@ The school admin manages grades, teacher accounts, and classes within their own 
 
 1. Open the homepage and click **Login**.
 2. Log in with the school admin account and enter the **School Workbench**.
+3. **First login:** change your initial password when prompted before continuing (the initial password is in your onboarding email).
 
 ### Common operations
 

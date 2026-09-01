@@ -18,6 +18,7 @@ The system admin holds the highest platform privilege: school onboarding review,
 
 1. Open the homepage and click **Login** (top right).
 2. Log in with the super admin account and enter the **System Administration Workbench**.
+3. **First login:** change your initial password when prompted before continuing (the initial password is in your onboarding email).
 
 ### Common operations
 

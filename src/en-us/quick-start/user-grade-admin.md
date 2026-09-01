@@ -17,6 +17,7 @@ The grade admin manages classes within their own grade.
 
 1. Open the homepage and click **Login**.
 2. Log in with the grade admin account and enter the **Grade Workbench**.
+3. **First login:** change your initial password when prompted before continuing (the initial password is in your onboarding email).
 
 ### Common operations
 

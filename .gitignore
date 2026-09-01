@@ -6,6 +6,8 @@ node_modules/
 src/.vuepress/.cache/
 src/.vuepress/.temp/
 src/.vuepress/dist/
+# 清理缓存时把 .temp/.cache 临时挪出来的备份目录，同样不是源码
+src/.temp-backup/
 pdf/
 .DS_Store
 venv/**

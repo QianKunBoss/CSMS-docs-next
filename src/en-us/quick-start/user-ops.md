@@ -9,6 +9,10 @@ CSMS runs on a **four-level admin + student** model. This chapter splits daily o
 
 > Not sure which level you are? Check the role matrix in [Roles & Permissions](/en-us/guide/roles.md).
 
+::: warning Change your password on first login
+When your account is created it uses a **system-generated initial password** (sent in your onboarding email). **Change it immediately after your first login**, before doing anything else — it's the first step in protecting your class and student data.
+:::
+
 ---
 
 ## Operations by role

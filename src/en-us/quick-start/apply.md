@@ -52,7 +52,11 @@ flowchart TD
 
 ## Your first login
 
-1. **Change your initial password immediately** (the initial password is in your onboarding email; the system will prompt you to change it).
+::: warning Change your password on first login
+The **initial password in your onboarding email is system-generated** — anyone who has that email can use it to sign in as you. **Change it right after logging in**, before you start managing anything.
+:::
+
+1. **Change your initial password** (it's in your onboarding email; the system will prompt you to change it).
 2. Continue building out your structure based on your role:
    - **School admin** → create grades and assign grade admins, see [School Onboarding](./apply-school.md)
    - **Grade admin** → create classes and assign homeroom teachers, see [Grade Onboarding](./apply-grade.md)
