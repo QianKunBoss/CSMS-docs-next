@@ -3,16 +3,16 @@ import { enNavbar, zhNavbar } from "./navbar/index.js";
 import { enSidebar, zhSidebar } from "./sidebar/index.js";
 
 export default hopeTheme({
-  hostname: "https://github.com/QianKunBoss/ClassScoreManageSystem",
+  hostname: "https://github.com/QianKunBoss/ClassFire",
 
   author: {
-    name: "CSMS",
-    url: "https://github.com/QianKunBoss/ClassScoreManageSystem",
+    name: "ClassFire",
+    url: "https://github.com/QianKunBoss/ClassFire",
   },
 
   logo: "/logo.png",
 
-  repo: "QianKunBoss/ClassScoreManageSystem",
+  repo: "QianKunBoss/ClassFire",
 
   docsDir: "src",
 
@@ -37,7 +37,7 @@ export default hopeTheme({
 
       //  autocorrect-disable
       // 注意：备案号需替换为站点自有备案；无备案时请删除下方 beian 一行
-      footer: "Copyright (c) 2026 CSMS | " +
+      footer: "Copyright (c) 2026 ClassFire | " +
           '本文档以 CC BY-NC-SA 4.0 许可协议授权。',
       //  autocorrect-enable
 
@@ -55,7 +55,7 @@ export default hopeTheme({
       // sidebar
       sidebar: enSidebar,
 
-      footer: "Copyright (c) 2026 CSMS | Licensed under CC BY-NC-SA 4.0.",
+      footer: "Copyright (c) 2026 ClassFire | Licensed under CC BY-NC-SA 4.0.",
 
       displayFooter: true,
 
@@ -150,7 +150,7 @@ export default hopeTheme({
     // // 注意：仅用于测试！你必须自行生成并在生产环境中使用自己的评论服务
     // comment: {
     //   provider: "Giscus",
-    //   repo: "QianKunBoss/ClassScoreManageSystem",
+    //   repo: "QianKunBoss/ClassFire",
     //   repoId: "R_kgDOMp3pZg",
     //   category: "Announcements",
     //   categoryId: "DIC_kwDOMp3pZs4CiBuf",

@@ -9,20 +9,20 @@ icon: question
 
 - **Self-service**: click "Forgot password" on the login page and reset via email verification code.
 - **Reset others**: a super admin can reset other admins' passwords in "User Management → Admins".
-- **Super admin forgot**: manually edit the admin record in the main DB `data/csms.db` (prefer self-service or another super admin's reset).
+- **Super admin forgot**: manually edit the admin record in the main DB `data/classfire.db` (prefer self-service or another super admin's reset).
 
 ## How do I back up data?
 
-All CSMS data lives under `data/`:
+All ClassFire data lives under `data/`:
 
-- Main DB: `data/csms.db`
+- Main DB: `data/classfire.db`
 - Per-school DBs: `data/schools/{id}.db`
 
 `data/` is in `.gitignore` and never enters version control. Full backup & automation scripts: [Deployment - Backup & Restore](./deploy.md#database-backup--restore).
 
 ## Do you support MySQL?
 
-v0.3.x supports **SQLite only**. MySQL may be considered in a later version. Multi-tenant + single-process SQLite is the current stable choice.
+v0.3.3 supports **PostgreSQL only** (13+). Data is split into one main database plus one database per school.
 
 ## How do I upgrade to a new version?
 

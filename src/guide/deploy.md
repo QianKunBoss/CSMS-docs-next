@@ -5,161 +5,163 @@ icon: server
 
 # 部署指南
 
-本章介绍 CSMS 的生产部署方式。CSMS 使用 SQLite 存储，**不支持多进程并发写**，因此所有方案都保持单进程运行。
+本章介绍 ClassFire v0.3.3（PostgreSQL 版）的生产部署方式。
 
 ## 部署架构
 
-```
-用户 ──▶ Nginx (:80 / :443) ──▶ Nuxt Server (:3000) ──▶ SQLite (/app/data/*.db)
-        HTTPS 终止 / 静态缓存        单进程 (SQLite 限制)      物理隔离的多租户库
+```text
+用户 ──▶ Nginx (:80/:443) ──▶ Nuxt Server (:3000) ──▶ PostgreSQL
+        HTTPS 终止 / 静态缓存    单进程 / 多进程均可      主库 + 每校一个库
 ```
 
-选型理由：
+选型说明：
 
-- **SQLite** 免部署数据库，适合中小规模学校场景。
-- 因 SQLite 不支持多进程并发写，Nuxt Server 必须**单进程**运行（`ecosystem.config.cjs` 固定 `instances: 1`，**禁止改为 cluster**）。
+- **PostgreSQL** 负责持久化；主库存平台数据，每校一个独立数据库。
+- 应用无状态：会话密钥与数据库连接都来自环境变量，因此**可以按需要多进程运行**（不像 SQLite 时代必须单进程）。
 - **Nginx** 负责 HTTPS 终止、静态资源缓存、压缩与安全响应头。
 
 ## 环境变量（所有方案通用）
 
 | 变量 | 必填 | 说明 |
 | --- | --- | --- |
-| `NUXT_SESSION_PASSWORD` | ✅ | Session 加密密钥，运行期实时生效。生成：`openssl rand -hex 32` |
-| `SESSION_SECRET` | ⚪ | 构建期备选密钥，运行期改无效 |
-| `HOST` | ⚪ | 默认 `::` |
-| `PORT` | ⚪ | 默认 `3000` |
-| `NODE_ENV` | ⚪ | 部署设为 `production` |
+| `NUXT_SESSION_PASSWORD` | ✅ | Session 加密密钥，运行期实时生效；`openssl rand -hex 32` 生成 |
+| `PGHOST` | ✅ | PostgreSQL 地址 |
+| `PGPORT` | ✅ | PostgreSQL 端口（默认 5432） |
+| `PGUSER` | ✅ | 数据库账号，需有 `CREATEDB` 权限 |
+| `PGPASSWORD` | ✅ | 数据库密码 |
+| `PGDATABASE` | ✅ | 主库名，默认 `classfire` |
+| `PG_POOL_MAX` | ⚪ | 每库连接池上限，默认 8 |
+| `HOST` / `PORT` | ⚪ | 监听地址与端口，默认 `::` / `3000` |
+| `TZ` | ⚪ | 时区，建议 `Asia/Shanghai` |
 
-> ⚠️ `NUXT_SESSION_PASSWORD` 在 Windows 下即使使用预构建产物也必须设置。
+::: warning 构建产物不读 .env
+`node .output/server/index.mjs` 不会自动加载 `.env` 文件。请用 `node --env-file=.env .output/server/index.mjs`，或在 PM2 / Docker / systemd 中直接注入环境变量。
+:::
 
-## 方案一：Docker 部署（推荐）
-
-前置：已安装 Docker 与 Docker Compose。
+## 方案一：Docker Compose（推荐）
 
 ```bash
-# 构建并后台启动（应用 + 可选 Nginx）
 docker compose up -d --build
-
-# 仅启动应用（不含 Nginx）
-docker compose up -d --build csms
-
-# 查看日志
-docker compose logs -f csms
+docker compose logs -f classfire
 ```
 
-- 应用端口 `3000`，Nginx 端口 `80`。
-- HTTPS 配置位于 `deploy/nginx/`。
-- 数据卷 `csms-data` 挂载到容器 `/app/data`，**务必持久化该卷**。
-- 默认管理员在首次启动后的入驻流程中创建。
+- 应用端口 `3000`，Nginx 端口 `80 / 443`。
+- 将 `PGHOST` 指向 PostgreSQL 服务（同 compose 网络内用服务名）。
+- **不再需要挂载 `data/` 卷**；持久化交给 PostgreSQL 的数据卷。
+- HTTPS 证书配置见 `deploy/nginx/`。
 
-## 方案二：PM2 部署（推荐单机）
-
-前置：Node.js 22+，`npm i -g pm2`。
+## 方案二：PM2（单机）
 
 ```bash
-# 1. 安装依赖并构建
 npm install
 npm run build
-
-# 2. 用内置 ecosystem 配置启动（已固定单进程）
 pm2 start ecosystem.config.cjs
 pm2 save
-pm2 startup        # 开机自启（按提示执行生成的那条命令）
+pm2 startup
 ```
 
-如需自定义 `ecosystem.config.cjs`：
+`ecosystem.config.cjs` 示例：
 
 ```js
 module.exports = {
   apps: [{
-    name: "csms",
-    exec_mode: "fork",          // ❗ 禁止 cluster，SQLite 不支持并发写
-    instances: 1,               // ❗ 必须为 1
-    script: ".output/server/index.mjs",
-    env: { NUXT_SESSION_PASSWORD: "你的密钥" }
-  }]
+    name: 'classfire',
+    script: '.output/server/index.mjs',
+    exec_mode: 'fork',
+    instances: 2,
+    env: {
+      NUXT_SESSION_PASSWORD: process.env.NUXT_SESSION_PASSWORD,
+      PGHOST: process.env.PGHOST,
+      PGPORT: process.env.PGPORT,
+      PGUSER: process.env.PGUSER,
+      PGPASSWORD: process.env.PGPASSWORD,
+      PGDATABASE: process.env.PGDATABASE,
+    },
+  }],
 };
 ```
 
-Nginx 反向代理（PM2 方式）目标：`http://127.0.0.1:3000`。
+> 不要把密钥写进文件提交到仓库；用 `.env` + `dotenv` 或系统环境变量注入。
 
-## 方案三：Windows 部署
+## 方案三：Windows 服务
 
 ```powershell
-# 安装 Node.js 22+ 与 PM2
 npm i -g pm2
-
-# 构建
 npm install
 npm run build
-
-# 设置 Session 密钥（预构建产物也必须在运行环境设置）
-$env:NUXT_SESSION_PASSWORD = "你的密钥"
-
-# 注册为 Windows 服务
-pm2 startup windows
 pm2 start ecosystem.config.cjs
 pm2 save
-
-# 放行防火墙
-netsh advfirewall firewall add rule name="CSMS" dir=in action=allow protocol=TCP localport=3000
+pm2 startup windows
+netsh advfirewall firewall add rule name="ClassFire" dir=in action=allow protocol=TCP localport=3000
 ```
 
-## 方案四：宝塔面板部署
+## 方案四：宝塔面板
 
-1. 软件商店安装 **PM2 管理器** 与 **Nginx**。
-2. 上传项目到 `/www/wwwroot/csms`，进入目录执行 `npm install && npm run build`。
-3. PM2 启动文件填 `.output/server/index.mjs`（或 `pm2 start ecosystem.config.cjs`）。
-4. 添加站点，反向代理目标 `http://127.0.0.1:3000`。
-5. 站点 SSL 一键申请 Let's Encrypt。
-6. 数据目录 `/www/wwwroot/csms/data/` 直接复制即可备份。
-
-## HTTPS / SSL 配置
-
-- **Docker 方式**：在 `deploy/nginx/` 中配置证书路径与 443 监听，由 Nginx 终止 TLS。
-- **PM2 / 宝塔方式**：使用 Certbot 或面板申请证书，Nginx 配置 80 → 443 重定向并代理到 `127.0.0.1:3000`。
-
-> PWA「安装到主屏幕」需要 HTTPS 才生效。
+1. 安装 **PM2 管理器**、**Nginx** 与 **PostgreSQL**。
+2. 上传项目到 `/www/wwwroot/classfire`，执行 `npm install && npm run build`。
+3. 在 PM2 管理器中启动 `.output/server/index.mjs`，并配置上述环境变量。
+4. 添加站点，反向代理到 `http://127.0.0.1:3000`，申请 Let's Encrypt 证书。
+5. 数据库账号需开启 `CREATEDB`。
 
 ## 数据库备份与恢复
 
-### 手动备份
+### 逻辑备份（推荐）
 
 ```bash
-# 复制主库与所有分库
-cp data/csms.db /backup/csms.db
-cp -r data/schools /backup/schools
+# 主库
+pg_dump -h $PGHOST -p $PGPORT -U $PGUSER -Fc $PGDATABASE > backup/classfire.dump
+
+# 所有学校库
+psql -h $PGHOST -p $PGPORT -U $PGUSER -d $PGDATABASE -tAc \
+  "SELECT name FROM schools" | while read sid; do
+  pg_dump -h $PGHOST -p $PGPORT -U $PGUSER -Fc "${PGDATABASE}_school_${sid}" \
+    > "backup/school_${sid}.dump"
+done
 ```
 
-### 自动备份（cron，每日凌晨 3 点）
+### 应用层备份
+
+系统管理界面提供「整机备份」，通过 `/api/data/backup` 导出 JSON 逻辑 dump，包含每张表的列名与全部行；恢复时会 `TRUNCATE ... RESTART IDENTITY CASCADE` 后重灌并重置序列。适合跨版本迁移与人工校验。
+
+### 自动备份
 
 ```bash
-# 0 3 * * *  /usr/bin/rsync -a /app/data/ /backup/csms-data/  (Docker)
-# 或 zip 打包后异地同步
+# /etc/cron.d/classfire-backup
+0 3 * * * root /usr/local/bin/classfire-backup.sh
 ```
 
-恢复时，停止服务 → 用备份文件覆盖 `data/` → 重启。
+脚本里调用上面的 `pg_dump`，并将产物同步到异地存储。
+
+### 恢复
+
+```bash
+pg_restore -h $PGHOST -p $PGPORT -U $PGUSER -d $PGDATABASE --clean backup/classfire.dump
+```
+
+恢复前先停止应用，避免连接占用；恢复后重启。
 
 ## 常见问题排查
 
 | 现象 | 可能原因 | 处理 |
 | --- | --- | --- |
-| 容器启动失败 | 端口被占 / 数据卷权限 | 释放端口，检查 `csms-data` 挂载权限 |
-| 登录后跳回登录页 | `NUXT_SESSION_PASSWORD` 不一致 / 未设置 | 确保运行环境密钥与构建一致 |
-| `database is locked` | 多进程写 SQLite | 确认 `instances: 1`、未启用 cluster |
-| 磁盘不足 | 审计日志 / 上传文件堆积 | 清理 `data/` 与日志，扩展磁盘 |
-| 更新后异常 | 未执行迁移 | `npm run db:migrate` 后重启 |
+| 启动报 `permission denied to create database` | 账号缺少 `CREATEDB` | `ALTER USER <user> CREATEDB;` |
+| 启动报连接失败 | 端口 / 账号 / 密码错误 | 用 `psql -h ... -U ... -d postgres` 验证 |
+| 登录后跳回登录页 | `NUXT_SESSION_PASSWORD` 未设置或前后不一致 | 检查运行环境（而非仅构建时）的密钥 |
+| 新增学校失败 | 无 `CREATEDB` 或库名冲突 | 检查权限与 `pg_database` |
+| 积分统计报错 `column must appear in GROUP BY` | 自定义 SQL 不满足 PG 严格校验 | 把 JOIN 出的非聚合列加进 `GROUP BY` |
+| `date()` 函数不存在 | SQLite 函数残留 | 改用 `substr(created_at, 1, 10)` |
+| 主键冲突 | 序列未校准 | 用 `setval(pg_get_serial_sequence(...), MAX(id))` |
 
 ## 部署检查清单
 
-- [ ] `NUXT_SESSION_PASSWORD` 已设置（运行环境）
-- [ ] SQLite 单进程（`instances: 1`）
-- [ ] `data/` 已持久化（Docker 卷 / 目录备份）
-- [ ] 已执行 `npm run db:migrate`
+- [ ] PostgreSQL ≥ 13 已运行，运行账号有 `CREATEDB`
+- [ ] `NUXT_SESSION_PASSWORD` ≥ 32 字符且只在运行期注入
+- [ ] 全部 `PG*` 环境变量已设置
 - [ ] 已配置 HTTPS（PWA 与登录安全需要）
 - [ ] 反向代理 `127.0.0.1:3000` 正常
+- [ ] `pg_dump` 定时备份已配置并验证可恢复
 - [ ] 防火墙放行对应端口
 
 ## 默认管理员
 
-首次启动后通过**学校入驻流程**创建第一个超级管理员账号；若后续遗忘超管密码，可通过登录页「忘记密码」邮箱验证码自助重置，或由其他超管在「用户管理 → 管理员」中重置。
+首次启动会自动创建超管 `admin / admin123`，**强制首次登录修改密码**。若遗忘超管密码，可通过登录页「忘记密码」邮箱验证码自助重置，或由其他超管在「用户管理 → 管理员」中重置。

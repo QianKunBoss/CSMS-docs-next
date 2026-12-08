@@ -5,7 +5,7 @@ icon: shield
 
 # Roles & Permissions
 
-CSMS uses a **four-level admin + student** permission model. Management scope converges top-down: a higher level can manage lower levels, but cannot operate across data outside its own scope.
+ClassFire uses a **four-level admin + student** permission model. Management scope converges top-down: a higher level can manage lower levels, but cannot operate across data outside its own scope.
 
 ## Roles Overview
 

@@ -5,9 +5,9 @@ icon: book
 
 # Introduction
 
-**CSMS (ClassScoreManageSystem)** is a "class conduct score / comprehensive quality evaluation" management system for schools. It helps school, grade and class management teams record, analyze and display student conduct scores in real time and with full traceability.
+**ClassFire (ClassScoreManageSystem)** is a "class conduct score / comprehensive quality evaluation" management system for schools. It helps school, grade and class management teams record, analyze and display student conduct scores in real time and with full traceability.
 
-Starting from v0.3.0, CSMS was completely rebuilt — migrating from the legacy PHP + jQuery stack to a modern Nuxt 4 full-stack architecture, bringing a better developer experience, stronger extensibility and a more complete permission model.
+Starting from v0.3.0, ClassFire was completely rebuilt — migrating from the legacy PHP + jQuery stack to a modern Nuxt 4 full-stack architecture, bringing a better developer experience, stronger extensibility and a more complete permission model.
 
 ## Core Features
 
@@ -28,7 +28,7 @@ Starting from v0.3.0, CSMS was completely rebuilt — migrating from the legacy 
 | --- | --- |
 | Full-stack framework | Nuxt 4 |
 | Frontend | Vue 3 + TypeScript + Composition API |
-| Database | SQLite + Drizzle ORM |
+| Database | PostgreSQL + Drizzle ORM |
 | Styling | Tailwind CSS 4 |
 | Auth | Session + BCrypt |
 | Charts | Chart.js |
@@ -54,5 +54,5 @@ Starting from v0.3.0, CSMS was completely rebuilt — migrating from the legacy 
 
 - **Current version**: v0.3.2
 - **License**: GPL-3.0
-- **Repository**: [QianKunBoss/ClassScoreManageSystem](https://github.com/QianKunBoss/ClassScoreManageSystem)
+- **Repository**: [QianKunBoss/ClassFire](https://github.com/QianKunBoss/ClassFire)
 - **Community**: QQ Group 1074247379

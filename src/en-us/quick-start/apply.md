@@ -5,11 +5,11 @@ icon: school
 
 # Apply for Onboarding
 
-Want to manage a school, a grade, or a class with CSMS? **Anyone can apply — you don't need an account first.** Just enter your school (and the grade / class you want to manage). Once your application is approved, the system creates your account and emails you the login details.
+Want to manage a school, a grade, or a class with ClassFire? **Anyone can apply — you don't need an account first.** Just enter your school (and the grade / class you want to manage). Once your application is approved, the system creates your account and emails you the login details.
 
 ## Step 1: Decide which scope you need
 
-CSMS supports three scopes. What you fill in determines the role you get:
+ClassFire supports three scopes. What you fill in determines the role you get:
 
 | You want to manage | What to fill in | Your role after approval |
 | --- | --- | --- |

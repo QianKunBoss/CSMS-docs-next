@@ -3,9 +3,9 @@ title: Internal API
 icon: code
 ---
 
-# CSMS Internal API
+# ClassFire Internal API
 
-> Version: CSMS v0.3.0+ · RESTful · prefix `/api` · JSON
+> Version: ClassFire v0.3.0+ · RESTful · prefix `/api` · JSON
 
 This document describes the **internal** API used by the admin web frontend (Session auth) and the student client (Token auth). For the external third-party API, see [External Open API v1](./api-v1).
 

@@ -87,6 +87,6 @@ export const enNavbar = navbar([
   {
     text: "GitHub",
     icon: "github",
-    link: "https://github.com/QianKunBoss/ClassScoreManageSystem",
+    link: "https://github.com/QianKunBoss/ClassFire",
   },
 ]);

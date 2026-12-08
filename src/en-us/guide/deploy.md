@@ -5,20 +5,20 @@ icon: server
 
 # Deployment
 
-This chapter covers production deployment of CSMS. CSMS uses SQLite, which **does not support concurrent multi-process writes**, so every option keeps the server single-process.
+This chapter covers production deployment of ClassFire. ClassFire uses PostgreSQL. The app is stateless and can run multiple processes.
 
 ## Deployment Architecture
 
 ```
-User ──▶ Nginx (:80 / :443) ──▶ Nuxt Server (:3000) ──▶ SQLite (/app/data/*.db)
+User ──▶ Nginx (:80 / :443) ──▶ Nuxt Server (:3000) ──▶ PostgreSQL (main + per-school DBs)
        HTTPS termination /       single process          physically isolated
-       static cache             (SQLite limit)           multi-tenant DBs
+       static cache             (stateless app)           multi-tenant DBs
 ```
 
 Rationale:
 
-- **SQLite** needs no separate database server, suitable for small/medium schools.
-- Because SQLite doesn't support concurrent multi-process writes, the Nuxt Server must run **single-process** (`ecosystem.config.cjs` fixes `instances: 1` — **do not switch to cluster**).
+- **PostgreSQL** stores platform data in one database and each school in its own database.
+- The Nuxt Server has no local state, so multiple processes are allowed. Set `PG*` environment variables for every process.
 - **Nginx** handles HTTPS termination, static caching, compression and security headers.
 
 ## Environment Variables (all options)
@@ -66,7 +66,7 @@ If customizing `ecosystem.config.cjs`:
 module.exports = {
   apps: [{
     name: "csms",
-    exec_mode: "fork",          // ❗ no cluster, SQLite can't do concurrent writes
+    exec_mode: "fork",          // stateless app: cluster is fine
     instances: 1,               // ❗ must be 1
     script: ".output/server/index.mjs",
     env: { NUXT_SESSION_PASSWORD: "your-key" }
@@ -86,7 +86,7 @@ $env:NUXT_SESSION_PASSWORD = "your-key"
 pm2 startup windows
 pm2 start ecosystem.config.cjs
 pm2 save
-netsh advfirewall firewall add rule name="CSMS" dir=in action=allow protocol=TCP localport=3000
+netsh advfirewall firewall add rule name="ClassFire" dir=in action=allow protocol=TCP localport=3000
 ```
 
 ## Option 4: Baota Panel
@@ -110,7 +110,7 @@ netsh advfirewall firewall add rule name="CSMS" dir=in action=allow protocol=TCP
 ### Manual backup
 
 ```bash
-cp data/csms.db /backup/csms.db
+cp data/classfire.db /backup/classfire.db
 cp -r data/schools /backup/schools
 ```
 
@@ -128,14 +128,14 @@ To restore: stop the service → overwrite `data/` with the backup → restart.
 | --- | --- | --- |
 | Container won't start | Port in use / volume permission | Free port, check `csms-data` mount permission |
 | Redirected back after login | `NUXT_SESSION_PASSWORD` mismatch / unset | Ensure runtime key matches build |
-| `database is locked` | Multi-process SQLite write | Confirm `instances: 1`, no cluster |
+| Connection refused | Wrong `PGHOST` / `PGPORT` / credentials | Verify with `psql` |
 | Disk full | Audit logs / uploads pile up | Clean `data/` and logs, expand disk |
 | Broken after update | Migration not run | `npm run db:migrate` then restart |
 
 ## Deployment Checklist
 
 - [ ] `NUXT_SESSION_PASSWORD` set (runtime)
-- [ ] SQLite single process (`instances: 1`)
+- [ ] PostgreSQL reachable and account has `CREATEDB`
 - [ ] `data/` persisted (Docker volume / directory backup)
 - [ ] `npm run db:migrate` executed
 - [ ] HTTPS configured (PWA & login security)

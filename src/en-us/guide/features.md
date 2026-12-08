@@ -5,11 +5,11 @@ icon: star
 
 # Features
 
-This chapter introduces CSMS's core features and how to use them, organized by module.
+This chapter introduces ClassFire's core features and how to use them, organized by module.
 
 ## Score Management
 
-The core of CSMS is real-time management of student conduct scores (comprehensive evaluation).
+The core of ClassFire is real-time management of student conduct scores (comprehensive evaluation).
 
 - **Adjustments**: class admins can add/deduct scores for students, with a reason field.
 - **Templates**: preset common score items (e.g. "Excellent homework +2", "Late -1") applied with one click for consistent criteria.
@@ -64,7 +64,7 @@ Charts are rendered with Chart.js, supporting trend/fit curves.
 
 ## External Open API (v1)
 
-CSMS exposes an Open API for third-party systems (campus card, academic platform, auto-seating scripts):
+ClassFire exposes an Open API for third-party systems (campus card, academic platform, auto-seating scripts):
 
 - **Physical isolation**: `/api/v1/**` external endpoints are separated from `/api/**` internal; third parties cannot touch system-level data.
 - **Credential auth**: `Authorization: Bearer` or `X-API-Token`, `sha256` stored, plaintext visible only once at issuance.

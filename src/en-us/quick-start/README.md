@@ -5,7 +5,7 @@ icon: rocket
 
 # Quick Start
 
-Welcome to **CSMS (ClassScoreManageSystem)**! This section helps you get the system up and running and into daily use as quickly as possible.
+Welcome to **ClassFire (ClassScoreManageSystem)**! This section helps you get the system up and running and into daily use as quickly as possible.
 
 Whether you are a **platform operator (super admin)**, **school admin**, **grade admin**, or **class admin (homeroom teacher)**, you will find the right guidance here.
 

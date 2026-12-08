@@ -6,7 +6,7 @@ icon: robot
 # QQ Bot Integration
 
 ::: info Coming soon
-CSMS **QQ bot integration** currently has **no schedule and no plan**. This page is a placeholder and vision note only. When the feature officially lands, this document will be updated with the full integration flow, configuration options, and examples.
+ClassFire **QQ bot integration** currently has **no schedule and no plan**. This page is a placeholder and vision note only. When the feature officially lands, this document will be updated with the full integration flow, configuration options, and examples.
 :::
 
 ## What we plan to support
@@ -27,6 +27,6 @@ The following are **directional ideas only**, not implemented commitments — ev
 
 - Check the [Changelog](/en-us/changelog.md) for version changes.
 - Join the QQ group **1074247379** for first-hand announcements.
-- Watch the source repository [QianKunBoss/ClassScoreManageSystem](https://github.com/QianKunBoss/ClassScoreManageSystem).
+- Watch the source repository [QianKunBoss/ClassFire](https://github.com/QianKunBoss/ClassFire).
 
 > Once QQ bot integration officially ships, this page will be replaced with a complete guide (create the bot, configure callbacks, permission scope, message templates, and example commands).

@@ -5,7 +5,7 @@ icon: user
 
 # User Operations
 
-CSMS runs on a **four-level admin + student** model. This chapter splits daily operations into four sections by identity: System Admin, School Admin, Grade Admin, and Class Admin. Even where steps overlap, each role is written out fully so you only focus on your own.
+ClassFire runs on a **four-level admin + student** model. This chapter splits daily operations into four sections by identity: System Admin, School Admin, Grade Admin, and Class Admin. Even where steps overlap, each role is written out fully so you only focus on your own.
 
 > Not sure which level you are? Check the role matrix in [Roles & Permissions](/en-us/guide/roles.md).
 

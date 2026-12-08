@@ -5,15 +5,15 @@ icon: rocket
 
 # Getting Started
 
-This page helps you run CSMS locally and perform the first database initialization.
+This page helps you run ClassFire locally and perform the first database initialization.
 
 ## Requirements
 
 | Dependency | Version | Notes |
 | --- | --- | --- |
-| Node.js | ≥ 18 (22+ recommended) | Run & build CSMS |
+| Node.js | ≥ 18 (22+ recommended) | Run & build ClassFire |
 | Package manager | npm / pnpm | Install dependencies |
-| Database | SQLite (built-in) | No extra install; driven by Drizzle |
+| Database | PostgreSQL (built-in) | No extra install; driven by Drizzle |
 
 > This documentation uses **Node.js 22** as an example. Windows users should use PowerShell 5.1+.
 
@@ -21,7 +21,7 @@ This page helps you run CSMS locally and perform the first database initializati
 
 ```bash
 # 1. Get the source
-git clone https://github.com/QianKunBoss/ClassScoreManageSystem.git
+git clone https://github.com/QianKunBoss/ClassFire.git
 cd ClassScoreManageSystem
 
 # 2. Install dependencies
@@ -92,9 +92,9 @@ node .output/server/index.mjs
 
 ## Data Persistence & Backup
 
-All CSMS data lives under `data/`:
+All ClassFire data lives under `data/`:
 
-- Main DB: `data/csms.db` (schools, admins, announcements, API tokens, etc.)
+- Main DB: `data/classfire.db` (schools, admins, announcements, API tokens, etc.)
 - Per-school DBs: `data/schools/{schoolId}.db` (grades, classes, students, scores, etc.)
 
 `data/` is already in `.gitignore`. To back up, just copy these files — see [Deployment - Backup & Restore](./deploy.md#database-backup--restore).

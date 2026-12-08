@@ -3,9 +3,9 @@ title: External Open API v1
 icon: api
 ---
 
-# CSMS External Open API (v1)
+# ClassFire External Open API (v1)
 
-> Applies to: **CSMS v0.3.2+**
+> Applies to: **ClassFire v0.3.2+**
 > Base path: `/api/v1/**`
 > Companion doc: the internal admin API is described in [Internal API](./internal-api); this file only covers the external third-party endpoints.
 

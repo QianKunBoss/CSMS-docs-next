@@ -5,7 +5,7 @@ icon: history
 
 # Changelog
 
-This documentation corresponds to **CSMS v0.3.2**.
+This documentation corresponds to **ClassFire v0.3.3**.
 
 ## v0.3.2 (Current)
 
@@ -25,7 +25,7 @@ This documentation corresponds to **CSMS v0.3.2**.
 - New **super-admin "User Management" module**: centrally manage all admin accounts and the cross-school student list.
 - Admin **affiliation (school / grade / class) is editable**, options constrained by management level (`super_admin` none; `school_admin` school only; `grade_admin` school+grade; `class_admin` school+grade+class).
 - Student side supports **email binding** and **email code password recovery**.
-- DB files live under `data/` (main DB `data/csms.db`); `.gitignore` ignores `*.db` / `*.sqlite` and other runtime files.
+- DB files live under `data/` (main DB `data/classfire.db`); `.gitignore` ignores `*.db` / `*.sqlite` and other runtime files.
 - School list shows **school ID**; onboarding application has **real-time school-name validation** (debounced duplicate check, red hint, disabled submit / code button, re-validated on submit).
 - **Duplicate-school check relaxed**: deleted / rejected schools don't count as duplicates, re-application allowed.
 - Approved-then-deleted schools are marked with a yellow "**deleted**" tag on the application page; **deleted schools still show the original school ID** (new `deleted_school_id` snapshot column).
@@ -35,7 +35,7 @@ This documentation corresponds to **CSMS v0.3.2**.
 
 ## v0.3.0
 
-A complete rebuild of CSMS, moving from the legacy PHP + jQuery stack to a modern Nuxt full-stack framework:
+A complete rebuild of ClassFire, moving from the legacy PHP + jQuery stack to a modern Nuxt full-stack framework:
 
 - 🏫 Multi-school multi-class hierarchical management
 - 🔐 Four-level role system

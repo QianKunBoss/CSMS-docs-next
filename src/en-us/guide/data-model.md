@@ -5,13 +5,13 @@ icon: database
 
 # Data Model
 
-CSMS uses a **multi-tenant** architecture: one main database holds system-level data, and each school has its own separate database for business data. They are linked by school ID, physically isolated and invisible to each other.
+ClassFire uses a **multi-tenant** architecture: one main database holds system-level data, and each school has its own separate database for business data. They are linked by school ID, physically isolated and invisible to each other.
 
 ## Multi-tenant Architecture
 
 ```
                    ┌─────────────────────┐
-   Main csms.db    │  schools            │ ← school catalog (DB entry)
+   Main classfire.db    │  schools            │ ← school catalog (DB entry)
    (system-level)  │  admins             │ ← admins of all levels
                    │  applications       │ ← school onboarding applications
                    │  announcements      │ ← school-wide announcements
@@ -31,7 +31,7 @@ CSMS uses a **multi-tenant** architecture: one main database holds system-level 
    seats)              seats)              seats)
 ```
 
-- Main DB path: `data/csms.db`
+- Main DB path: `data/classfire.db`
 - Per-school DB path: `data/schools/{schoolId}.db`
 - The app accesses the main DB via `useMainDb()` and a school DB via `useSchoolDb(event, schoolId)`.
 
@@ -69,4 +69,4 @@ CSMS uses a **multi-tenant** architecture: one main database holds system-level 
 
 - Tables are managed by Drizzle ORM; changes are applied via `npm run db:generate` + `npm run db:migrate`.
 - Main and per-school schemas live in `server/database/schema.main.ts` and `server/database/schema.school.ts`.
-- Backup strategy: copy `data/csms.db` and `data/schools/{id}.db`; see [Deployment - Backup & Restore](./deploy.md#database-backup--restore).
+- Backup strategy: copy `data/classfire.db` and `data/schools/{id}.db`; see [Deployment - Backup & Restore](./deploy.md#database-backup--restore).

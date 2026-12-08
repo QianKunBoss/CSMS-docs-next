@@ -3,7 +3,7 @@ home: true
 icon: home
 title: Home
 heroImage: /logo.png
-heroText: CSMS Docs
+heroText: ClassFire Docs
 tagline: Class Score Management System · Official Documentation
 actions:
   - text: Quick Start
@@ -13,7 +13,7 @@ actions:
 
   - text: GitHub Repository
     icon: github
-    link: https://github.com/QianKunBoss/ClassScoreManageSystem
+    link: https://github.com/QianKunBoss/ClassFire
 
 features:
   - title: Multi-school Hierarchy
@@ -45,9 +45,9 @@ footer: |
   Licensed under CC BY-NC-SA 4.0.
 ---
 
-# Welcome to CSMS
+# Welcome to ClassFire
 
-**CSMS (ClassScoreManageSystem)** is a class conduct-score (comprehensive quality evaluation) management system for schools. Built on Nuxt 4 + Vue 3 + TypeScript + Drizzle ORM + SQLite, it supports multi-school hierarchical management and real-time score tracking.
+**ClassFire (ClassScoreManageSystem)** is a class conduct-score (comprehensive quality evaluation) management system for schools. Built on Nuxt 4 + Vue 3 + TypeScript + Drizzle ORM + PostgreSQL, it supports multi-school hierarchical management and real-time score tracking.
 
 ## What this documentation covers
 
@@ -64,7 +64,7 @@ footer: |
   />
   <VPCard
     title="Changelog"
-    desc="See what changed across CSMS versions."
+    desc="See what changed across ClassFire versions."
     link="/en-us/changelog.html"
   />
 </div>
@@ -72,11 +72,11 @@ footer: |
 ## Tech Stack
 
 - **Framework**: Nuxt 4 + Vue 3 + TypeScript
-- **Database**: SQLite + Drizzle ORM (multi-tenant: main DB + per-school DB)
+- **Database**: PostgreSQL + Drizzle ORM (multi-tenant: main DB + per-school DB)
 - **Styling**: Tailwind CSS 4
 - **Auth**: Session + BCrypt
 - **Charts**: Chart.js
 - **PWA**: @vite-pwa/nuxt (Workbox)
 - **Runtime**: Node.js ≥ 18
 
-> This documentation corresponds to **CSMS v0.3.2**. For a quick start, see [Quick Start](/en-us/quick-start/); for production deployment, see [Deployment](/en-us/guide/deploy.html); for third-party integration, see [External Open API v1](/en-us/reference/api-v1.html).
+> This documentation corresponds to **ClassFire v0.3.2**. For a quick start, see [Quick Start](/en-us/quick-start/); for production deployment, see [Deployment](/en-us/guide/deploy.html); for third-party integration, see [External Open API v1](/en-us/reference/api-v1.html).

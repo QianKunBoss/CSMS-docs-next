@@ -6,7 +6,7 @@ icon: robot
 # 接入QQ机器人
 
 ::: info 敬请期待
-CSMS 的 **QQ 机器人接入** 目前 **没有排期、没有规划**，本页仅作为占位与愿景说明。正式能力上线时，本文档会同步更新，并补充完整的接入流程、配置项与示例。
+ClassFire 的 **QQ 机器人接入** 目前 **没有排期、没有规划**，本页仅作为占位与愿景说明。正式能力上线时，本文档会同步更新，并补充完整的接入流程、配置项与示例。
 :::
 
 ## 我们计划支持什么
@@ -27,6 +27,6 @@ CSMS 的 **QQ 机器人接入** 目前 **没有排期、没有规划**，本页�
 
 - 查看 [更新日志](/changelog.md) 获取版本变更。
 - 加入交流 QQ 群 **1074247379** 第一时间获取公告。
-- 关注源码仓库 [QianKunBoss/ClassScoreManageSystem](https://github.com/QianKunBoss/ClassScoreManageSystem)。
+- 关注源码仓库 [QianKunBoss/ClassFire](https://github.com/QianKunBoss/ClassFire)。
 
 > 一旦 QQ 机器人接入正式落地，本页将替换为完整的接入指南（创建机器人、配置回调、权限范围、消息模板与示例命令）。

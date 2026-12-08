@@ -7,8 +7,8 @@ export const zhNavbar = navbar([
     link: "/",
   },
   {
-    text: "快速上手",
-    icon: "rocket",
+    text: "使用者指南",
+    icon: "user",
     prefix: "/quick-start/",
     children: [
       {
@@ -24,23 +24,31 @@ export const zhNavbar = navbar([
         link: "user-ops",
       },
       {
+        text: "组织视图与进入组织",
+        link: "organization-view",
+      },
+      {
         text: "接入QQ机器人",
         link: "qq-bot",
       },
     ],
   },
   {
-    text: "开发文档",
-    icon: "book",
+    text: "开发者指南",
+    icon: "code",
     prefix: "/guide/",
     children: [
       {
-        text: "项目简介",
+        text: "概览",
         link: "",
       },
       {
-        text: "快速开始",
+        text: "本地快速开始",
         link: "getting-started",
+      },
+      {
+        text: "架构总览",
+        link: "architecture",
       },
       {
         text: "权限体系",
@@ -55,6 +63,10 @@ export const zhNavbar = navbar([
         link: "data-model",
       },
       {
+        text: "PostgreSQL 迁移",
+        link: "postgres-migration",
+      },
+      {
         text: "部署指南",
         link: "deploy",
       },
@@ -66,7 +78,7 @@ export const zhNavbar = navbar([
   },
   {
     text: "API 文档",
-    icon: "code",
+    icon: "plug",
     prefix: "/reference/",
     children: [
       {
@@ -87,6 +99,6 @@ export const zhNavbar = navbar([
   {
     text: "GitHub",
     icon: "github",
-    link: "https://github.com/QianKunBoss/ClassScoreManageSystem",
+    link: "https://github.com/QianKunBoss/ClassFire",
   },
 ]);

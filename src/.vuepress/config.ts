@@ -7,13 +7,13 @@ export default defineUserConfig({
   locales: {
     "/": {
       lang: "zh-CN",
-      title: "CSMS 文档",
-      description: "CSMS 班级操行分管理系统官方文档",
+      title: "ClassFire 文档",
+      description: "ClassFire 班级操行分管理系统官方文档",
     },
     "/en-us/": {
       lang: "en-US",
-      title: "CSMS Documentation",
-      description: "Official documentation of CSMS Class Score Management System",
+      title: "ClassFire Documentation",
+      description: "Official documentation of ClassFire Class Score Management System",
     },
   },
   theme

@@ -3,9 +3,9 @@ title: 外部开放 API v1
 icon: api
 ---
 
-# CSMS 外部开放 API 文档（v1）
+# ClassFire 外部开放 API 文档（v1）
 
-> 适用版本：**CSMS v0.3.2** 起
+> 适用版本：**ClassFire v0.3.2** 起（v0.3.3 数据库升级为 PostgreSQL，接口语义不变）
 > 基础路径：`/api/v1/**`
 > 配套文档：内部管理员 API 见 [内部接口](./internal-api)；本文件只描述对外第三方对接的开放接口。
 
@@ -456,7 +456,7 @@ Node.js（fetch）示例：
 
 ```js
 const BASE = 'https://csms.example.com/api/v1'
-const TOKEN = process.env.CSMS_TOKEN
+const TOKEN = process.env.ClassFire_TOKEN
 
 async function addScore(username, scoreChange, description) {
   const res = await fetch(`${BASE}/scores`, {
@@ -502,4 +502,4 @@ async function addScore(username, scoreChange, description) {
 
 ---
 
-*文档生成对应代码版本：CSMS v0.3.2。如与代码不符，以 `server/utils/api-*.ts`、`server/api/v1/**` 及 `server/api/api-tokens/**` 的实际实现为准。*
+*文档生成对应代码版本：ClassFire v0.3.3。如与代码不符，以 `server/utils/api-*.ts`、`server/api/v1/**` 及 `server/api/api-tokens/**` 的实际实现为准。*

@@ -5,8 +5,8 @@ export const zhSidebar = sidebar({
 
   "/quick-start/": [
     {
-      text: "快速上手",
-      icon: "rocket",
+      text: "使用者指南",
+      icon: "user",
       collapsible: false,
       children: [
         {
@@ -40,6 +40,11 @@ export const zhSidebar = sidebar({
           ],
         },
         {
+          text: "组织视图与进入组织",
+          link: "organization-view",
+          icon: "project-diagram",
+        },
+        {
           text: "接入QQ机器人",
           link: "qq-bot",
           icon: "robot",
@@ -50,13 +55,15 @@ export const zhSidebar = sidebar({
 
   "/guide/": [
     {
-      text: "项目简介",
+      text: "开发者指南",
       link: "",
     },
     "getting-started",
+    "architecture",
     "roles",
     "features",
     "data-model",
+    "postgres-migration",
     "deploy",
     "faq",
   ],

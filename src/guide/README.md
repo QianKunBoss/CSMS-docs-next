@@ -1,58 +1,96 @@
 ---
-title: 项目简介
-icon: book
+title: 开发者指南
+icon: code
 ---
 
-# 项目简介
+# 开发者指南
 
-**CSMS（ClassScoreManageSystem）** 是一套面向学校的「班级操行分 / 综合素质评价」管理系统。它帮助学校、年级、班级三级管理团队，对学生操行分进行实时、可追溯的记录、统计与展示。
+> 本栏目面向**开发者与运维人员**：本地开发、架构理解、数据库结构、部署升级、API 对接。
+> 如果你只是想使用系统，请前往 [使用者指南](/quick-start/)。
 
-CSMS v0.3.0 起进行了完全重构，由早期的 PHP + jQuery 方案迁移到现代化的 Nuxt 4 全栈架构，带来更好的开发体验、更强的扩展能力与更完整的权限模型。
+ClassFire 是一个 Nuxt 4 全栈应用：前端、API、数据库访问都在同一个仓库里，没有独立后端服务。v0.3.3 起数据库从 SQLite 迁移到 **PostgreSQL**，但仍保持「一租户一库」的结构。
 
-## 核心特性
+## 从这里开始
 
-- **多级管理架构**：超级管理员 → 学校管理员 → 年级管理员 → 班级管理员（班主任），四级权限层层收敛。
-- **多校数据隔离**：每所学校拥有独立的数据库文件，物理隔离、互不可见。
-- **实时积分管理**：积分增减、撤销、模板化录入，全程审计。
-- **可视化座位表**：拖拽编辑、一键生成班级座位布局。
-- **数据统计**：班级 / 年级 / 全校多维度的积分与排名统计。
-- **公告系统**：校级公告发布与展示。
-- **安全认证**：Session + BCrypt，管理员分级与二次验密。
-- **邮件通知**：入驻审核结果自动邮件通知，模板可在线编辑。
-- **外部开放 API v1**：基于 Bearer 鉴权与细粒度 scope，供第三方系统安全对接。
-- **PWA 渐进式应用**：可安装到桌面 / 主屏幕，离线缓存静态资源。
+<div class="vp-card-container">
+  <VPCard
+    title="本地快速开始"
+    desc="装依赖、配环境变量、连 PostgreSQL、跑起 dev server。"
+    link="./getting-started.md"
+  />
+  <VPCard
+    title="架构总览"
+    desc="请求怎么走、模块怎么分、多租户怎么隔离、兼容层解决什么问题。"
+    link="./architecture.md"
+  />
+  <VPCard
+    title="数据模型"
+    desc="主库与学校库的表、字段约定、DDL 唯一来源。"
+    link="./data-model.md"
+  />
+  <VPCard
+    title="PostgreSQL 迁移"
+    desc="从 v0.3.2 的 SQLite 数据迁移到 PG，脚本用法与注意事项。"
+    link="./postgres-migration.md"
+  />
+  <VPCard
+    title="部署指南"
+    desc="生产构建、环境变量、备份恢复、Docker / PM2 / 宝塔。"
+    link="./deploy.md"
+  />
+  <VPCard
+    title="API 参考"
+    desc="外部开放 API v1 与内部接口清单。"
+    link="/reference/api-v1.html"
+  />
+</div>
 
 ## 技术栈
 
-| 类别 | 技术 |
+| 类别 | 选型 |
 | --- | --- |
-| 全栈框架 | Nuxt 4 |
+| 全栈框架 | Nuxt 4（Nitro 服务端） |
 | 前端 | Vue 3 + TypeScript + Composition API |
-| 数据库 | SQLite + Drizzle ORM |
-| 样式 | Tailwind CSS 4 |
-| 认证 | Session + BCrypt |
+| UI | Tailwind CSS 4 + lucide 图标 |
+| 数据库 | PostgreSQL（主库 + 每校一个库） |
+| ORM | Drizzle ORM（pg-core） |
+| 原生 SQL 兼容层 | 自研（`?`→`$n`、`LIKE`→`ILIKE`、`get/all`） |
+| 认证 | `nuxt-auth-utils` Session + bcryptjs |
 | 图表 | Chart.js |
 | PWA | @vite-pwa/nuxt（Workbox） |
-| 运行要求 | Node.js ≥ 18 |
+| 运行要求 | Node.js ≥ 20（推荐 22+）、PostgreSQL ≥ 13 |
 
-## 版本特色（v0.3.x）
+## 仓库结构速览
 
-- **v0.3.2**：权限与统计筛选增强，跨校封禁逻辑完善，座位布局与封禁管理体验优化。
-- **v0.3.1**：管理员所属可按管理级别由超级管理员编辑；班级管理员仅能为本人所管班级签发 API 凭证。
-- **v0.3.0**：完全重构，从 PHP + jQuery 迁移到 Nuxt 4 全栈；引入多租户分库、四级权限、外部开放 API、PWA、邮件通知。
+```text
+app/
+├─ pages/                 页面（superadmin/、admin/、student/…）
+├─ components/            共享组件（OrgChart.vue、UserStarMap.vue…）
+├─ middleware/            路由守卫（auth.global / super-admin / student）
+└─ types/                 共享类型（OrgNode、StarNode…）
 
-## 文档地图
+server/
+├─ api/                   所有 API 路由
+├─ database/
+│  ├─ db.ts               连接池 + drizzle 实例 + 原生 SQL 兼容层
+│  ├─ ddl.ts              主库 / 学校库 DDL 唯一来源
+│  ├─ schema.main.ts      主库表定义（pg-core）
+│  ├─ schema.school.ts    学校库表定义（pg-core）
+│  └─ init.ts             启动期建表 + 种子数据
+├─ utils/                 鉴权、备份、邮件、组织选人等工具
+└─ plugins/db-init.ts     启动时初始化主库与各学校库
 
-- 想马上跑起来？→ [快速开始](./getting-started.md)
-- 想了解谁能做什么？→ [权限体系](./roles.md)
-- 想了解每个功能怎么用？→ [功能详解](./features.md)
-- 想了解数据库怎么组织？→ [数据模型](./data-model.md)
-- 想部署到服务器？→ [部署指南](./deploy.md)
-- 遇到问题？→ [常见问题](./faq.md)
+scripts/
+├─ migrate-sqlite-to-pg.mjs   v0.3.2 → v0.3.3 数据迁移
+└─ …                          其他一次性脚本
+```
 
-## 项目状态与许可
+## 版本说明
 
-- **当前版本**：v0.3.2
-- **许可证**：GPL-3.0
-- **源码仓库**：[QianKunBoss/ClassScoreManageSystem](https://github.com/QianKunBoss/ClassScoreManageSystem)
-- **交流**：QQ 群 1074247379
+- **当前版本**：v0.3.3（[发布说明](https://github.com/QianKunBoss/ClassFire/releases/tag/v0.3.3)）
+- v0.3.3：数据库迁移到 PostgreSQL；组织视图双模式与位置缓动；进入组织（严格层级）与审计
+- v0.3.2：外部开放 API v1、权限与统计筛选增强
+- v0.3.1：邮箱登录 / 找回、用户管理模块
+- v0.3.0：从 PHP + jQuery 完全重构为 Nuxt 4
+
+> 源码：[github.com/QianKunBoss/ClassFire](https://github.com/QianKunBoss/ClassFire)
