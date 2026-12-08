@@ -21,3 +21,6 @@ dist/*
 /src/.obsidian
 /.idea
 /.workbuddy
+
+# 一次性构建/调试日志
+/_*.log
