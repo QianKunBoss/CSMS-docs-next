@@ -56,7 +56,17 @@ pnpm run docs:build
 
 **不需要手动部署**，`git push origin main` 即发布。依赖的 Secrets：`CLOUDFLARE_API_TOKEN`、`CLOUDFLARE_ACCOUNT_ID`（已在仓库配置）。
 
-### 方式二：本地或自有服务器静态托管
+### 方式二：GitHub Pages（自动）
+
+仓库 `.github/workflows/deploy-github-pages.yml` 会在推送 `main` 时自动构建并发布到 GitHub Pages：
+
+- 默认按**项目站点**路径构建：`https://qiankunboss.github.io/CSMS-docs-next/`
+- 站点 `base` 由环境变量 `DOCS_BASE` 注入，本地默认 `/`
+- 若绑定自定义域名（如 `docs.classfire.tianrld.top`），在仓库 **Settings → Secrets and variables → Actions → Variables** 新建 `DOCS_BASE = /`
+
+> ⚠️ **首次启用**：需要到仓库 **Settings → Pages → Build and deployment → Source** 选择 **GitHub Actions**。Pages 未启用时 `actions/deploy-pages` 会失败。
+
+### 方式三：本地或自有服务器静态托管
 
 产物是纯静态文件，可放到任意静态托管（Nginx / Caddy / OSS / GitHub Pages）。
 

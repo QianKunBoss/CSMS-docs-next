@@ -2,7 +2,9 @@ import { defineUserConfig, Plugin } from "vuepress";
 import theme from "./theme.js";
 
 export default defineUserConfig({
-  base: "/",
+  // Cloudflare Pages（自定义域名）用 "/"；GitHub Pages 项目站点用 "/<repo>/"
+  // 由部署工作流通过 DOCS_BASE 环境变量注入，本地默认 "/"
+  base: process.env.DOCS_BASE || "/",
 
   locales: {
     "/": {

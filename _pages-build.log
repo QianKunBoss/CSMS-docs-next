@@ -1,0 +1,16 @@
+
+> csms-docs@2.0.0 docs:build
+> vuepress-vite build src
+
+[33mwarning[39m [35mbase[39m should start and end with a slash (/), so it has been normalized from [35mD:/Program Files/WorkBuddy/versions/5.12.3/resources/vendor/PortableGit/CSMS-docs-next/[39m to [35m/D:/Program Files/WorkBuddy/versions/5.12.3/resources/vendor/PortableGit/CSMS-docs-next/[39m
+- Initializing and preparing data
+√ Initializing and preparing data - done in 3.85s
+- Compiling with vite
+√ Compiling with vite - done in 14.72s
+- Rendering 52 pages
+√ Rendering 52 pages - done in 1.40s
+[34m@vuepress/plugin-seo: [39m √ Generating robots.txt
+[34m@vuepress/plugin-sitemap: [39m √ [32mGenerating sitemap to [36msitemap.xml[32m[39m
+[34m@vuepress/plugin-sitemap: [39m √ Appending sitemap path to [36mrobots.txt[39m
+[34m@vuepress/plugin-redirect: [39m √ Generating redirect files
+[32msuccess[39m VuePress build completed in 25.56s!
