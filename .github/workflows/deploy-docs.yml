@@ -41,12 +41,10 @@ jobs:
           NODE_OPTIONS: --max_old_space_size=8192
         run: pnpm run docs:build
 
+      # cloudflare/pages-action 已从 Marketplace 下架，改用官方 wrangler CLI 直接上传
       - name: Deploy to Cloudflare Pages
-        uses: cloudflare/pages-action@v1
-        with:
-          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          projectName: csms-docs
-          directory: src/.vuepress/dist
-          gitHubToken: ${{ secrets.GITHUB_TOKEN }}
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: npx --yes wrangler@4 pages deploy src/.vuepress/dist --project-name=csms-docs --branch=main
           branch: main
